@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IPVA Certo — simulador IPVA 2027 por estado e final de placa</title>
+<meta name="description" content="Simule o IPVA 2027 do seu estado: à vista com desconto ou parcelado, vencimento pelo final da placa, custo efetivo de parcelar e alerta contra boleto falso. Grátis, offline, sem cadastro.">
+<meta name="theme-color" content="#0b3d2e">
+<!--
+  CSP via meta (GitHub Pages não permite header). Sem a diretiva de
+  framing: ela só vale por header e o navegador emite mensagem no
+  console (baseline A39). A proteção contra framing é o frame-buster
+  em JS (frame-buster.js), registrado no THREAT-MODEL.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="#/">IPVA&nbsp;Certo<small>IPVA 2027 • estado + placa</small></a>
+    <nav aria-label="Navegação principal">
+      <a href="#simulador">Simulador</a>
+      <a href="#calendario">Calendário</a>
+      <a href="#boleto-falso">Boleto falso</a>
+      <a href="#salvas">Salvas</a>
+      <a href="#fontes">Fontes</a>
+    </nav>
+    <span class="selo-offline" id="selo-rede" role="status">Offline pronto</span>
+  </div>
+</header>
+<main id="app" aria-live="polite">
+  <noscript><p class="erro">O IPVA Certo precisa de JavaScript para funcionar — todo o cálculo é local, no seu aparelho.</p></noscript>
+</main>
+<footer class="rodape">
+  <p>IPVA Certo — simulação informativa, sem vínculo com nenhuma Secretaria da Fazenda. Confira sempre a guia oficial antes de pagar. Seus dados ficam no seu aparelho.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
