@@ -91,3 +91,30 @@ describe('textoSeguro', () => {
     expect(textoSeguro(null)).toBe('');
   });
 });
+
+// Auditoria 13/12: regressões V3/V6
+describe('auditoria 13/12 golpe', () => {
+  it('hxxps com [.] é sinalizado', () => {
+    expect(analisarMensagem('Pague em hxxps://sefaz[.]gov[.]br-pagar[.]com').risco).toBeGreaterThan(0);
+  });
+  it('boleto em anexo em qualquer ordem + pague hoje', () => {
+    expect(analisarMensagem('Segue o boleto do IPVA em anexo, pague hoje').risco).toBeGreaterThan(0);
+  });
+  it('chave Pix UUID sem a palavra pix', () => {
+    expect(analisarMensagem('Chave aleatoria 123e4567-e89b-12d3-a456-426614174000 para pagar o IPVA').risco).toBeGreaterThan(0);
+  });
+  it('domínio pelado é link', () => {
+    expect(analisarMensagem('Consulte sefaz-sp-pagamentos.com/boleto').sinais.map(s=>s.id)).toContain('link');
+  });
+  it('padding longo não esconde o golpe no fim', () => {
+    const msg = 'a '.repeat(2600) + 'boleto em anexo, pague hoje https://golpe.example';
+    expect(analisarMensagem(msg).risco).toBeGreaterThan(0);
+  });
+  it('parseValor apertado (V6)', () => {
+    expect(parseValor(',5')).toBeNull();
+    expect(parseValor('5.')).toBeNull();
+    expect(parseValor('1.2.3,4')).toBeNull();
+    expect(parseValor(' 80 000 ')).toBeNull();
+    expect(parseValor('80.000,00')).toBe(80000);
+  });
+});

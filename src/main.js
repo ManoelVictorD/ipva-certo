@@ -6,7 +6,7 @@
 
 import {
   DATA_CONFERENCIA, ESTADOS_A_VERIFICAR, ESTADOS_CONFIRMADOS,
-  buscarEstado, dataCotaUnica,
+  buscarEstado, dataCotaUnica, parcelasMaxPara,
 } from './lib/dados.js';
 import {
   calcularIpva, datasParcelas, formatarBRL, formatarData, paraCentavos, simular,
@@ -146,7 +146,7 @@ function simulador() {
     if (!e) return;
     if (e.confirmado) {
       campoDesconto.value = String(e.descontoVista).replace('.', ',');
-      campoParcelas.value = String(e.parcelasMax ?? 1);
+      campoParcelas.value = String(parcelasMaxPara(e, estado.final) ?? 1);
       const aliq = e.aliquotas?.[estado.tipo];
       if (aliq !== null && aliq !== undefined) campoAliquota.value = String(aliq).replace('.', ',');
     } else {
@@ -199,8 +199,8 @@ function simulador() {
     let ipvaCentavos;
     if (estado.modoValor === 'venal') {
       const aliquota = parsePercentual(campoAliquota.value);
-      if (aliquota === null || aliquota > 20) {
-        resultadoEl.append(h('p', { class: 'erro' }, 'Informe a alíquota do seu estado (entre 0% e 20%).'));
+      if (aliquota === null || aliquota <= 0 || aliquota > 20) {
+        resultadoEl.append(h('p', { class: 'erro' }, 'Informe a alíquota do seu estado (maior que 0% e até 20%).'));
         return;
       }
       ipvaCentavos = calcularIpva(valor, aliquota);
@@ -213,6 +213,9 @@ function simulador() {
       return;
     }
     const dataUnica = dataCotaUnica(e, estado.final);
+    const maxFinal = parcelasMaxPara(e, estado.final);
+    const hojeISO = new Date().toISOString().slice(0, 10);
+    const prazoVencido = dataUnica !== null && dataUnica < hojeISO;
     const datas = dataUnica ? datasParcelas(dataUnica, sim.parcelas) : [];
     const rotuloExemplo = e.confirmado ? '' : ' (exemplo — calendário a verificar)';
 
@@ -223,13 +226,14 @@ function simulador() {
         h('div', { class: 'detalhe' },
           `IPVA cheio de ${formatarBRL(sim.ipvaCentavos)} — você economiza ${formatarBRL(sim.economiaCentavos)}.`,
           dataUnica
-            ? ` Vencimento para placa final ${estado.final}: ${formatarData(dataUnica)}.`
+            ? ` Vencimento para placa final ${estado.final}: ${formatarData(dataUnica)}.${prazoVencido ? ' Prazo vencido — confira a próxima opção no canal oficial.' : ''}`
             : (e.confirmado ? ' Vencimento: veja o calendário do estado ao lado.' : ' Vencimento: a verificar no canal oficial.')),
       ),
       h('div', { class: 'opcao' },
         h('h3', {}, `Parcelado em ${sim.parcelas}x sem desconto${rotuloExemplo}`),
         h('div', { class: 'valor' }, `${sim.parcelas}x de ${formatarBRL(sim.parcelasCentavos[0])}`),
         h('div', { class: 'detalhe' },
+          maxFinal !== null && sim.parcelas > maxFinal ? `Atenção: para placa final ${estado.final} o oficial é até ${maxFinal}x — ajuste as parcelas. ` : '',
           sim.parcelasCentavos[sim.parcelas - 1] !== sim.parcelasCentavos[0]
             ? `Última parcela de ${formatarBRL(sim.parcelasCentavos[sim.parcelas - 1])} (ajuste de centavos). Total: ${formatarBRL(sim.ipvaCentavos)}.`
             : `Total: ${formatarBRL(sim.ipvaCentavos)}.`,
@@ -404,6 +408,7 @@ function secaoSalvas() {
   arquivo.addEventListener('change', async () => {
     const f = arquivo.files?.[0];
     if (!f) return;
+    if (f.size > 200_000) { toast('Arquivo muito grande (máx. 200 KB).'); return; }
     const importadas = importarJSON(await f.text());
     if (importadas.length === 0) { toast('Arquivo sem simulações válidas.'); return; }
     salvas = [...importadas, ...salvas].slice(0, 50);

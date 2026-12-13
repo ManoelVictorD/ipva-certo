@@ -27,10 +27,14 @@ export function parseValor(entrada) {
     return Number.isFinite(entrada) && entrada > 0 && entrada <= LIMITE_VALOR ? entrada : null;
   }
   if (typeof entrada !== 'string') return null;
-  let s = entrada.trim().replace(/^R\$\s*/i, '').replace(/\s/g, '');
-  if (!s || /[^\d.,]/.test(s)) return null;
+  let s = entrada.trim().replace(/^R\$\s*/i, '');
+  if (/\s/.test(s)) return null; // espaço interno não é formato pt-BR válido
+  if (!s || /[^\d.,]/.test(s) || /^[.,]/.test(s) || /[.,]$/.test(s)) return null;
   if (s.includes(',')) {
-    // Vírgula é o decimal pt-BR; pontos são milhar.
+    // Vírgula é o decimal pt-BR; pontos são milhar em grupos de 3.
+    const [inteiro, ...resto] = s.split(',');
+    if (resto.length !== 1 || !/^\d+$/.test(resto[0])) return null;
+    if (inteiro.includes('.') && !/^\d{1,3}(\.\d{3})+$/.test(inteiro)) return null;
     s = s.replace(/\./g, '').replace(',', '.');
     if ((s.match(/\./g) ?? []).length > 1) return null;
   } else if ((s.match(/\./g) ?? []).length > 1) {

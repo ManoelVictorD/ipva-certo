@@ -12,7 +12,7 @@
 // próxima visita (skipWaiting + clients.claim) — o PWA instalado nunca
 // fica preso em build velho.
 
-const CACHE_NAME = 'ipva-certo-v1';
+const CACHE_NAME = 'ipva-certo-v2';
 // Só caminhos ESTÁVEIS entram no precache: o bundle JS/CSS tem hash no
 // nome e muda a cada build — ele é cacheado em runtime (ver o fetch
 // abaixo), nunca listado aqui. Listar um caminho que não existe no dist
@@ -57,7 +57,14 @@ self.addEventListener('fetch', (event) => {
           // e o armazenamento local é o único lugar de dado do usuário.
           const url = new URL(request.url);
           const path = url.pathname;
-          const isShell = SHELL.some((p) => path.endsWith(p.replace('./', '')));
+          // Comparação EXATA de caminho dentro do escopo: endsWith('')
+          // do item './' casaria qualquer GET same-origin (auditoria
+          // 13/12, C1) e cachearia fora do shell.
+          const scopePath = new URL(self.registration.scope).pathname;
+          const shellPaths = new Set(
+            SHELL.map((p) => new URL(p, self.registration.scope).pathname),
+          );
+          const isShell = shellPaths.has(path) || path === scopePath;
           const isAsset = /\/assets\/[^/]+\.(js|css|png|woff2?)$/.test(path);
           if (response.ok && (isShell || isAsset)) {
             const copy = response.clone();

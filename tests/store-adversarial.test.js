@@ -52,3 +52,12 @@ describe('adversarial', () => {
     expect(s.parcelasCentavos.reduce((a, b) => a + b, 0)).toBe(10000000000);
   });
 });
+
+// Auditoria 13/12: regressão V1
+describe('auditoria 13/12 store', () => {
+  it('UF inexistente e valor absurdo são rejeitados', () => {
+    expect(normalizarSimulacao({ uf: 'XX', final: '1', ipvaCentavos: 1000 })).toBeNull();
+    expect(normalizarSimulacao({ uf: 'SP', final: '1', ipvaCentavos: 9007199254740991 })).toBeNull();
+    expect(normalizarSimulacao({ uf: 'SP', final: '1', ipvaCentavos: 1000 })).not.toBeNull();
+  });
+});

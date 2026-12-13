@@ -55,7 +55,7 @@ export const ESTADOS_CONFIRMADOS = [
   {
     uf: 'GO', nome: 'Goiás', confirmado: true,
     ato: 'Instrução Normativa nº 1.652/2026, de 1/12/2026',
-    descontoVista: 8, parcelasMax: 10,
+    descontoVista: 8, parcelasMax: 10, parcelasPorFinal: { 1: 9, 2: 9 },
     aliquotas: { passeio: null, moto: 3, caminhao: null },
     aliquotaNota: 'Passeio entre 3% e 3,75% conforme a categoria — confira a alíquota do seu veículo na guia.',
     diasPorFinal: null,
@@ -191,4 +191,11 @@ export function dataCotaUnica(estado, finalPlaca) {
   if (estado.diasPorFinal && estado.diasPorFinal[final]) return estado.diasPorFinal[final];
   if (estado.dataCotaUnica) return estado.dataCotaUnica;
   return null;
+}
+
+// Máximo de parcelas para o final de placa (GO: finais 1 e 2 têm 9).
+export function parcelasMaxPara(estado, finalPlaca) {
+  if (!estado || !estado.confirmado) return null;
+  const porFinal = estado.parcelasPorFinal?.[String(finalPlaca ?? '')];
+  return porFinal ?? estado.parcelasMax ?? null;
 }

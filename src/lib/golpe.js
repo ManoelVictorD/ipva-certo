@@ -10,7 +10,7 @@ const SINAIS = [
   {
     id: 'link',
     rotulo: 'Contém link',
-    padrao: /(https?:\/\/|www\.)[^\s]+/i,
+    padrao: /(hxxps?:\/\/|https?:\/\/|www\.|\[\.\]|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|click|br)(\/|\b))/i,
     detalhe: 'Guia oficial não chega por link de mensagem. Digite você mesmo o endereço da Sefaz do seu estado no navegador.',
     peso: 35,
   },
@@ -24,28 +24,28 @@ const SINAIS = [
   {
     id: 'urgencia',
     rotulo: 'Pressão de urgência',
-    padrao: /(última chance|ultima chance|vence hoje|expira|urgente|imediat|bloqueio|apreens|protesto|negativ)/i,
+    padrao: /(última chance|ultima chance|vence hoje|pague hoje|pagar hoje|expira|urgente|imediat|bloqueio|apreens|protesto|negativ)/i,
     detalhe: 'Pressa é a ferramenta do golpe: sem tempo de conferir, a vítima paga.',
     peso: 20,
   },
   {
     id: 'desconto-absurdo',
     rotulo: 'Desconto bom demais',
-    padrao: /(\b[2-9]\d\s?%|\b\d{3}\s?%)\s*(de\s*)?(desconto|off)/i,
+    padrao: /((\b[2-9]\d\s?%|\b\d{3}\s?%)\s*(de\s*)?(desconto|off)|\b(vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa)\s+por\s+cento\s+(de\s+)?desconto)/i,
     detalhe: 'O maior desconto oficial de 2027 é 15% (ES e MS). Promessa acima disso não é da Fazenda.',
     peso: 30,
   },
   {
     id: 'pix-chave',
     rotulo: 'Pede Pix para chave avulsa',
-    padrao: /(chave pix|pix copia|qr ?code|copia e cola)/i,
+    padrao: /(chave pix|pix copia|qr ?code|copia e cola|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b)/i,
     detalhe: 'Pix do IPVA só é gerado dentro do site oficial, com recebedor sendo a Secretaria da Fazenda do estado.',
     peso: 25,
   },
   {
     id: 'boleto-anexo',
     rotulo: 'Boleto ou guia anexada',
-    padrao: /(boleto|guia|dar|dae|dare)\s+(anex|em anexo|segue|attached)/i,
+    padrao: /((boleto|guia|dar|dae|dare)[^.!?]{0,40}(anex|segue|attached)|(segue|anexo|anexado)[^.!?]{0,40}(boleto|guia|dar|dae|dare))/i,
     detalhe: 'Sefaz não envia boleto por e-mail, SMS, WhatsApp ou carta. A guia nasce na consulta oficial, com placa e Renavam.',
     peso: 25,
   },
@@ -59,7 +59,9 @@ const SINAIS = [
 ];
 
 export function analisarMensagem(texto) {
-  const limpo = typeof texto === 'string' ? texto.slice(0, 5000) : '';
+  // Analisa início E fim: padding longo não esconde o golpe no fim.
+  const bruto = typeof texto === 'string' ? texto : '';
+  const limpo = bruto.length > 5000 ? bruto.slice(0, 2500) + '\n' + bruto.slice(-2500) : bruto;
   if (!limpo.trim()) {
     return { risco: 0, nivel: 'vazio', sinais: [], veredito: 'Cole o texto da mensagem para analisar.' };
   }

@@ -2,6 +2,9 @@
 // Nada sai do navegador. Importação/exportação em JSON com validação
 // estrita: arquivo adulterado não injeta campo nem quebra o app.
 
+import { buscarEstado } from './dados.js';
+import { LIMITE_VALOR } from './calculo.js';
+
 const CHAVE = 'ipva-certo:v1';
 const MAX_ITENS = 50;
 
@@ -16,9 +19,10 @@ function storage() {
 export function normalizarSimulacao(bruta) {
   if (!bruta || typeof bruta !== 'object' || Array.isArray(bruta)) return null;
   const uf = typeof bruta.uf === 'string' ? bruta.uf.trim().toUpperCase() : '';
-  if (!/^[A-Z]{2}$/.test(uf)) return null;
+  if (!/^[A-Z]{2}$/.test(uf) || !buscarEstado(uf)) return null;
   const final = typeof bruta.final === 'string' && /^[0-9]$/.test(bruta.final) ? bruta.final : null;
   const ipvaCentavos = Number.isInteger(bruta.ipvaCentavos) && bruta.ipvaCentavos > 0
+    && bruta.ipvaCentavos <= LIMITE_VALOR * 100
     ? bruta.ipvaCentavos : null;
   if (final === null || ipvaCentavos === null) return null;
   const descontoPct = Number.isFinite(bruta.descontoPct)
