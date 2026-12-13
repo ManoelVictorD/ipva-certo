@@ -73,7 +73,7 @@ Estrutura: `src/lib/dados.js` (base por UF com fonte e data), `calculo.js` (mate
 
 PWA 100% local: CSP restritiva, DOM via `textContent` (dado do usuário nunca vira HTML), service worker que só cacheia o shell público, CI com testes, fuzzing, Gitleaks (trava A51), TruffleHog, Semgrep, CodeQL, Trivy, ZAP, OSSF Scorecard, SBOM e console silencioso. Detalhes em [THREAT-MODEL.md](THREAT-MODEL.md) e [SECURITY.md](SECURITY.md).
 
-**Canary (A49):** tentativa única de plantar token em 13/12/2026 — o serviço reiniciou durante a requisição a canarytokens.org e nenhum token foi gerado ou acessado. Registrado com honestidade em vez de travar a publicação; nova tentativa fica para a próxima passada de auditoria.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/articles/static/0u3kh54aqb2rxazv72wlwdftr/contact.php — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL, nunca credencial; a URL nunca é acessada por nós.
 
 ## Licença
 

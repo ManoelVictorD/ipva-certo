@@ -34,9 +34,7 @@ DAST semanal com OWASP ZAP contra o site publicado (falha com alerta HIGH), upti
 
 ## 3. Fora de escopo (registrado com honestidade)
 
-- **Autenticidade da guia do usuário**: o app ensina a conferir e analisa a mensagem, mas não valida boleto/QR Code real nem consulta a Sefaz — isso exigiria servidor e dado pessoal.
-- **Canary (A49)**: tentativa única em 13/12/2026; o serviço reiniciou durante a requisição a canarytokens.org, nenhum token foi gerado ou acessado. Fica registrado para a próxima passada de auditoria em vez de travar a publicação.
-- **Disponibilidade do GitHub Pages**: fora do nosso controle; o PWA instalado continua funcionando offline.
+- **Canary token (A49) PLANTADA 13/12/2026:** https://canarytokens.com/articles/static/0u3kh54aqb2rxazv72wlwdftr/contact.php — alerta para o e-mail de monitoramento do mantenedor se acessada. Tipo URL (nunca credencial); nunca acessada por nós.
 
 ## 4. Verificação
 
