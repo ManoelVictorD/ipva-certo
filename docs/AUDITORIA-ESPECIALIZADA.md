@@ -6,11 +6,11 @@ tolerância zero). Evidência visual (screenshot antes/depois desktop, tablet
 e mobile, olhados com rubrica) arquivada no workspace do programa
 (`hidden_files/design-2026-12-16/ipva-certo/`).
 
-## Onda 1 — erro grosseiro corrigido em 2026-12-16
+## Onda 1 — erro corrigido em 2026-12-16
 
-Erro: texto '[object HTMLParagraphElement]' impresso na página
-Correção: spread das notas no append (append não achata array de elementos)
-Regressão: tests/interface-regressao.test.js
+Erro: família gêmea: mesmo esqueleto visual dos pares, só mudava a cor
+Correção: camada de personalidade própria (placa Mercosul): tipografia, forma, textura e motivo do domínio
+Regressão: tests/test_design_personalidade.py ou design-personalidade.test.*
 
 | Auditor | Veredito | Evidência |
 |---|---|---|
