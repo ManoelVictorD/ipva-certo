@@ -164,7 +164,7 @@ function simulador() {
         h('p', {}, h('span', { class: 'selo confirmado' }, 'Calendário confirmado'), ' ', h('strong', {}, e.ato)),
         h('p', { class: 'ajuda' }, e.vencimentoTexto),
         h('p', { class: 'ajuda' }, e.aliquotaNota),
-        e.notas.map((n) => h('p', { class: 'ajuda' }, `• ${n}`)),
+        ...e.notas.map((n) => h('p', { class: 'ajuda' }, `• ${n}`)),
         h('p', { class: 'ajuda' }, `Canal oficial: ${e.canalOficial}`),
       );
     } else {
