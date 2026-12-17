@@ -72,6 +72,7 @@ export function taxaEquivalenteMensal(vistaCentavos, parcelasCentavos) {
 
 // Simulação completa. Entrada já validada pela camada de interface,
 // mas a função se defende de qualquer lixo (fuzz A46).
+/** @param {{ipvaCentavos?: number, descontoPct?: number, parcelas?: number}} [entrada] */
 export function simular({ ipvaCentavos, descontoPct, parcelas } = {}) {
   if (!Number.isInteger(ipvaCentavos) || ipvaCentavos <= 0) return null;
   if (ipvaCentavos > LIMITE_VALOR * 100) return null;

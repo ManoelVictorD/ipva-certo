@@ -142,7 +142,7 @@ function simulador() {
   const campoParcelas = h('input', { id: 'campo-parcelas', type: 'number', min: '1', max: '24', step: '1', autocomplete: 'off' });
 
   function preencherDoEstado() {
-    const e = buscarEstado(estado.uf);
+    const e = /** @type {any} */ (buscarEstado(estado.uf));
     if (!e) return;
     if (e.confirmado) {
       campoDesconto.value = String(e.descontoVista).replace('.', ',');
@@ -187,7 +187,7 @@ function simulador() {
   }
 
   function atualizar() {
-    const e = buscarEstado(estado.uf);
+    const e = /** @type {any} */ (buscarEstado(estado.uf));
     resultadoEl.replaceChildren();
     const valor = parseValor(campoValor.value);
     const desconto = parsePercentual(campoDesconto.value);
@@ -478,3 +478,7 @@ if ('serviceWorker' in navigator) {
     if (selo) selo.textContent = 'Online';
   });
 }
+
+// Estado carregando (A95): inicialização concluída — remove o skeleton
+// inicial do HTML (sem ele, a tela nunca fica presa em "Carregando…").
+document.querySelector('[data-estado="carregando"]')?.remove();
