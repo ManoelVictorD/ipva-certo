@@ -15,11 +15,13 @@
     "test:watch": "vitest",
     "fuzz": "node scripts/fuzz.mjs",
     "console-check": "node scripts/console-check.mjs",
-    "lint": "node --check src/main.js && node --check src/lib/dados.js && node --check src/lib/calculo.js && node --check src/lib/validators.js && node --check src/lib/golpe.js && node --check src/lib/store.js && node --check scripts/console-check.mjs && node --check scripts/fuzz.mjs && node --check scripts/zap-check.mjs && node --check scripts/serve.mjs && node --check public/sw.js && node --check public/frame-buster.js && node --check vite.config.js",
+    "lint": "node scripts/lint-real.mjs",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "node scripts/mutation-check.mjs",
     "test:ui-elevacao": "node scripts/elevacao-ui.mjs",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",
