@@ -64,6 +64,8 @@ body {
 }
 .topo nav a:hover, .topo nav a:focus-visible { background: rgba(255, 212, 0, 0.18); color: #fff; }
 .selo-offline {
+  min-width: 9.5rem;
+  text-align: center;
   background: var(--amarelo);
   color: var(--verde);
   font-size: 0.75rem;
@@ -280,3 +282,23 @@ header{border-bottom:8px solid #1d4ed8}
 .estado-carregando__skeleton{display:inline-block;width:7rem;height:1rem;border-radius:.35rem;background:currentColor;opacity:.18;animation:estado-carregando-pulso 1.2s ease-in-out infinite}
 @keyframes estado-carregando-pulso{50%{opacity:.38}}
 @media (prefers-reduced-motion:reduce){.estado-carregando__skeleton{animation:none}}
+
+/* Elevação de acessibilidade (auditoria 19/12/2026): estas regras viviam
+   em bloco <style> inline no index.html e eram bloqueadas pela CSP
+   style-src 'self', gerando erro de console e deixando o skip-link
+   visível. Movidas para a folha externa, sem afrouxar a CSP. A regra de
+   tabela rolável no mobile ganhou foco por teclado via tabindex no
+   elemento (scrollable-region-focusable). */
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+img,video,canvas,svg{max-width:100%}
+/* Sem table{display:block} aqui: quem rola é o wrapper .tabela-rolavel
+   focável; a tabela rolável duplicava a região (axe 19/12/2026). */
+
+/* CLS (auditoria 19/12/2026): reserva a altura da primeira tela no
+   main para o rodapé não ser empurrado quando o conteúdo substitui o
+   estado de carregamento. */
+main{min-height:100dvh}

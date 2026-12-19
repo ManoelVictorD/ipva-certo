@@ -36,3 +36,33 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (placa Mercosul) na folha de contato 05; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 35 elementos interativos, foco de teclado em A:Simulador, overflow 0px, erros de console 0; tablet: HTTP 200, 35 elementos interativos, foco de teclado em A:Simulador, overflow 0px, erros de console 0; mobile: HTTP 200, 35 elementos interativos, foco de teclado em A:Simulador, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Auditoria especializada de 2026-12-19 (correção na mesma passada)
+
+Auditores: AUD-04 (acessibilidade) e AUD-05 (console e CSP). HEAD base
+auditado: d09e1c0e8f0dee4959be48e0bcdaffbfd630a207.
+
+Erros: axe serious scrollable-region-focusable x2 nas tabelas do
+calendário em mobile e erro de console por bloco de estilo inline
+bloqueado pela CSP style-src self, que também deixava o link de pular
+para o conteúdo e o título oculto visíveis no topo da página.
+
+Correção: as duas regiões roláveis ganharam tabindex 0, role region e
+aria-label descritivo. As regras do bloco inline foram movidas para a
+folha externa src/styles.css, sem afrouxar a CSP, e a regra que
+tornava a própria tabela rolável no mobile foi retirada porque quem
+rola é a região focável que a envolve. O título oculto duplicado fora
+de landmark foi removido, pois o hero já tem o h1 da página. O main
+ganhou altura mínima de uma tela e o selo de rede ganhou largura
+reservada, causas do CLS acima de 0,1 medido localmente sem
+interceptação. Teste de regressão nomeado pelos erros em
+tests/auditoria-2026-12-19-scrollable-csp.test.js.
+
+Evidência: antes, violações axe e erro CSP na captura ao vivo, com
+link de pular e título visíveis no screenshot. Depois, servindo o
+snapshot localmente sem interceptação: axe zero, nenhum erro CSP de
+console e CLS 0,000 nos três viewports, screenshots olhados sem
+sobreposição, corte ou informação fora de card. Os 404 locais são
+artefato de servir a raiz do repositório, onde frame-buster.js e
+sw.js vivem em public e só vão para a raiz no build. Suíte local
+completa verde: 99 testes em 11 arquivos.
