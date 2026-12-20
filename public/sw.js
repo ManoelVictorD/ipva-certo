@@ -12,7 +12,7 @@
 // próxima visita (skipWaiting + clients.claim) — o PWA instalado nunca
 // fica preso em build velho.
 
-const CACHE_NAME = 'ipva-certo-v2';
+const CACHE_NAME = 'ipva-certo-v3';
 // Só caminhos ESTÁVEIS entram no precache: o bundle JS/CSS tem hash no
 // nome e muda a cada build — ele é cacheado em runtime (ver o fetch
 // abaixo), nunca listado aqui. Listar um caminho que não existe no dist

@@ -28,5 +28,62 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Simular o IPVA",
+      "short_name": "Simular",
+      "description": "Comparar à vista com desconto e parcelado",
+      "url": "./#simulador",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Calendário de vencimento",
+      "short_name": "Calendário",
+      "description": "Ver vencimentos por final de placa",
+      "url": "./#calendario",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Alerta de boleto falso",
+      "short_name": "Boleto falso",
+      "description": "Reconhecer cobrança falsa de IPVA",
+      "url": "./#boleto-falso",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Tela principal no computador"
+    },
+    {
+      "src": "screenshots/celular.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Tela principal no celular"
+    }
   ]
 }
