@@ -14,6 +14,7 @@
   --vermelho: #b3261e;
   --vermelho-fundo: #fdecea;
   --raio: 16px;
+  --ancora-topo: 76px;
   --sombra: 0 2px 14px rgba(11, 61, 46, 0.10);
 }
 * { box-sizing: border-box; }
@@ -307,7 +308,7 @@ main{min-height:100dvh}
    escondido sob o cabecalho sticky (63px desktop, ate 270px em 320px com
    a navegacao quebrada em varias linhas). scroll-padding-top por faixa
    acompanha a altura medida do cabecalho em cada largura. */
-html { scroll-padding-top: 76px; }
-@media (max-width: 1023px) { html { scroll-padding-top: 116px; } }
-@media (max-width: 760px) { html { scroll-padding-top: 232px; } }
-@media (max-width: 480px) { html { scroll-padding-top: 296px; } }
+html { scroll-padding-top: var(--ancora-topo); }
+@media (max-width: 1023px) { :root { --ancora-topo: 116px; } }
+@media (max-width: 760px) { :root { --ancora-topo: 232px; } }
+@media (max-width: 480px) { :root { --ancora-topo: 296px; } }

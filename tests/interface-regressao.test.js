@@ -19,9 +19,10 @@ describe('interface sem [object HTMLParagraphElement]', () => {
 describe('AUD-02 regressao 22/12: ancora nao esconde titulo sob o cabecalho', () => {
   it('html declara scroll-padding-top por faixa de largura', () => {
     const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
-    expect(css).toContain('html { scroll-padding-top: 76px; }');
-    expect(css).toContain('@media (max-width: 1023px) { html { scroll-padding-top: 116px; } }');
-    expect(css).toContain('@media (max-width: 760px) { html { scroll-padding-top: 232px; } }');
-    expect(css).toContain('@media (max-width: 480px) { html { scroll-padding-top: 296px; } }');
+    expect(css).toContain('--ancora-topo: 76px;');
+    expect(css).toContain('html { scroll-padding-top: var(--ancora-topo); }');
+    expect(css).toContain('@media (max-width: 1023px) { :root { --ancora-topo: 116px; } }');
+    expect(css).toContain('@media (max-width: 760px) { :root { --ancora-topo: 232px; } }');
+    expect(css).toContain('@media (max-width: 480px) { :root { --ancora-topo: 296px; } }');
   });
 });

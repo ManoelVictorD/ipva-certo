@@ -138,3 +138,17 @@ Tentativas de refutação e resultado:
 | Auditor | Veredito | Evidência |
 |---|---|---|
 | AUD-09 Cético independente | PASSA | Refutação tentada e segunda verificação em 2026-12-22 sobre o HEAD 9f4511bc45ce: 4 faixas de scroll-padding-top em src/styles.css linhas 310 a 313 (76px, 116px, 232px, 296px) sem declaração posterior nem scroll-margin; regressão com 4 asserções em tests/interface-regressao.test.js linhas 19 a 26; Pages ao vivo ainda no CSS antigo index-Dxr7YuW-.css sem scroll-padding-top e 5 runs em fila entre 6 sem failure, fila registrada sem declarar conformidade. |
+
+## Correcao CI 2026-12-22 (Frente F, quintupla passada 5)
+
+Run 51033931788 no HEAD 8ff9cad reprovou no job lint + testes + build, step
+Lint de design (A160, tokens): src/styles.css, espaco, 76px com 1 ocorrencia
+e baseline permitindo 0. Causa: o scroll-padding-top da correcao AUD-02
+entrou com valor cru fora de token (as faixas em @media nao eram contadas
+porque a linha de @media e ignorada pelo lint). Correcao na raiz, sem
+mexer na baseline: token --ancora-topo definido no :root (76px) e
+redefinido por faixa (116px ate 1023px, 232px ate 760px, 296px ate 480px),
+com html usando var(--ancora-topo). Valores e comportamento identicos.
+Regressao nomeada atualizada em tests/interface-regressao.test.js.
+Verificacao local: design-lint OK (184 valores crus dentro da baseline,
+nenhum novo), lint, typecheck, format-check, build e vitest 110 passed.
