@@ -302,3 +302,12 @@ img,video,canvas,svg{max-width:100%}
    main para o rodapé não ser empurrado quando o conteúdo substitui o
    estado de carregamento. */
 main{min-height:100dvh}
+
+/* AUD-02 22/12/2026: ancora da navegacao parava com o titulo da secao
+   escondido sob o cabecalho sticky (63px desktop, ate 270px em 320px com
+   a navegacao quebrada em varias linhas). scroll-padding-top por faixa
+   acompanha a altura medida do cabecalho em cada largura. */
+html { scroll-padding-top: 76px; }
+@media (max-width: 1023px) { html { scroll-padding-top: 116px; } }
+@media (max-width: 760px) { html { scroll-padding-top: 232px; } }
+@media (max-width: 480px) { html { scroll-padding-top: 296px; } }

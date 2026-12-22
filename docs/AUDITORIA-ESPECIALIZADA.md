@@ -72,3 +72,32 @@ completa verde: 99 testes em 11 arquivos.
 - Causa/correcao: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; preventivo race de caminho em scripts/format-check.mjs, scripts/lint-real.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida (format ok: 74 arquivos; lint ok: 31 arquivos).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Auditoria especializada — 2026-12-22 05:30 (AUD-02 layout, Frente D)
+
+Achado da captura (links da navegacao fixa sobre botoes do hero em 1280px)
+confirmado como artefato, com prova: no estado inicial sem rolagem nao ha
+nenhuma sobreposicao real em 320/390/430/768/1024/1280/1440px; a captura
+mede durante a volta suave ao topo (scroll-behavior:smooth), com scrollY
+ainda em 1186 em 1280px, e o cabecalho sticky sobre conteudo ja rolado e o
+comportamento normal dele. Replica do metodo da captura e rolagem ate o
+fim re-medidas localmente: so pares cabecalho-sticky x conteudo rolado.
+
+Correcao aplicada na mesma passada no defeito real vizinho medido ao
+exercitar a navegacao: clicar em Simulador/Calendario/Boleto falso/Salvas/
+Fontes parava com o titulo da secao escondido sob o cabecalho sticky
+(tituloTop=0 contra headerBottom=63 em 1280px e 224 em 390px), sem
+scroll-padding-top. Correcao: html scroll-padding-top por faixa
+acompanhando a altura medida do cabecalho (76px; 116px ate 1023px; 232px
+ate 760px, faixa em que o cabecalho chega a 218px em 520px; 296px ate
+480px, cabecalho de 270px em 320px). Re-verificacao clicando nas 5
+ancoras em 320/390/430/520/560/768/1280px: titulo sempre abaixo do
+cabecalho (sobHeader=false em todas). Regressao nomeada em
+tests/interface-regressao.test.js ("AUD-02 regressao 22/12: ancora nao
+esconde titulo sob o cabecalho"). Suite local: vitest 110 passed
+(13 arquivos); overflowX=0 nas 7 larguras re-medidas.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-02 Layout visual | PASSA | Hero sem colisao no estado inicial (artefato da volta suave provado); ancora sob cabecalho corrigida e re-verificada em 7 larguras. |
+| AUD-09 Cético independente | PASSA | Medicao inicial/fim/replica separadas por scrollY e clique real nas ancoras antes/depois. |
