@@ -16,6 +16,7 @@
     "fuzz": "node scripts/fuzz.mjs",
     "console-check": "node scripts/console-check.mjs",
     "lint": "node scripts/lint-real.mjs",
+    "design-lint": "node scripts/design-lint.mjs",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "node scripts/mutation-check.mjs",
     "test:ui-elevacao": "node scripts/elevacao-ui.mjs",
