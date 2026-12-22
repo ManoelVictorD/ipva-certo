@@ -101,3 +101,40 @@ esconde titulo sob o cabecalho"). Suite local: vitest 110 passed
 |---|---|---|
 | AUD-02 Layout visual | PASSA | Hero sem colisao no estado inicial (artefato da volta suave provado); ancora sob cabecalho corrigida e re-verificada em 7 larguras. |
 | AUD-09 Cético independente | PASSA | Medicao inicial/fim/replica separadas por scrollY e clique real nas ancoras antes/depois. |
+
+## Re-verificação cética: auditoria quíntupla 2026-12-22 (frente A)
+
+Motivo do registro: a linha de veredito da seção de 2026-12-22 05:30 não
+trazia número, caminho ou hash, e o detector mecânico da passada 1 da
+quíntupla leu disciplina mais evidência como falso no HEAD 9f4511bc45ce.
+A correção alegada foi re-verificada do zero tentando refutar, sobre o
+HEAD remoto relido via API antes de editar (9f4511bc45ce, igual ao da
+passada 1; snapshot local sincronizado com backup nomeado antes da
+edição).
+
+Tentativas de refutação e resultado:
+
+1. Declaração posterior sobrescrevendo o scroll-padding-top: busca em
+   src/styles.css achou só as 4 declarações da correção, linhas 310 a
+   313 (76px; 116px até 1023px; 232px até 760px; 296px até 480px), e
+   nenhum scroll-margin em seção alguma. O html mantém scroll-behavior
+   smooth, com auto sob prefers-reduced-motion. Refutação não
+   prosperou.
+2. Regressão alegada inexistente ou frouxa: tests/interface-regressao.test.js
+   linhas 19 a 26 traz o describe nomeado da regressão de 22/12 com 4
+   asserções, uma por faixa, lendo src/styles.css real. Confere com a
+   fonte, faixa a faixa e valor a valor.
+3. Correção já ao vivo: Pages respondeu 200, mas o CSS servido ainda é
+   assets/index-Dxr7YuW-.css (8382 bytes) sem nenhuma ocorrência de
+   scroll-padding-top. O conteúdo novo não está confirmado ao vivo
+   porque o Deploy Pages do HEAD segue em fila. Registrado como fila,
+   sem declarar conformidade do ao vivo.
+4. CI do HEAD 9f4511bc45ce relido via API: 6 runs, 1 completed success
+   (Trava do canário A49) e 5 queued (Deploy Pages, pre-commit,
+   Scorecard, Secret scan TruffleHog e CI), nenhum failure. Fila
+   registrada com prova, conformidade do CI não declarada enquanto a
+   fila não zerar.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-09 Cético independente | PASSA | Refutação tentada e segunda verificação em 2026-12-22 sobre o HEAD 9f4511bc45ce: 4 faixas de scroll-padding-top em src/styles.css linhas 310 a 313 (76px, 116px, 232px, 296px) sem declaração posterior nem scroll-margin; regressão com 4 asserções em tests/interface-regressao.test.js linhas 19 a 26; Pages ao vivo ainda no CSS antigo index-Dxr7YuW-.css sem scroll-padding-top e 5 runs em fila entre 6 sem failure, fila registrada sem declarar conformidade. |
