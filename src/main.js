@@ -62,7 +62,7 @@ function hero() {
   return h('div', { class: 'hero' },
     h('div', {},
       h('h1', {}, 'IPVA 2027 sem susto: ', h('span', { class: 'destaque' }, 'à vista ou parcelado?')),
-      h('p', {}, 'Escolha o estado e o final da placa, informe o valor do veículo (ou o IPVA da guia) e veja o desconto à vista, as parcelas, o vencimento e o custo efetivo de parcelar — com os calendários oficiais já publicados para 2027.'),
+      h('p', {}, 'Escolha o estado e o final da placa, informe o valor do veículo (ou o IPVA da guia) e veja o desconto à vista, as parcelas, o vencimento e o custo efetivo de parcelar, com os calendários oficiais já publicados para 2027.'),
       h('p', {}, 'E o principal: como conferir a guia oficial e não cair no boleto falso que circula todo janeiro.'),
       h('div', { class: 'acoes' },
         h('a', { class: 'botao amarelo', href: '#simulador' }, 'Simular agora'),
@@ -80,9 +80,9 @@ function hero() {
 // ---------- Simulador ----------
 function opcoesEstados() {
   const grupoConfirmados = h('optgroup', { label: 'Calendário 2027 confirmado (ato oficial)' },
-    ESTADOS_CONFIRMADOS.map((e) => h('option', { value: e.uf }, `${e.nome} (${e.uf}) — ${e.descontoVista}% à vista`)));
+    ESTADOS_CONFIRMADOS.map((e) => h('option', { value: e.uf }, `${e.nome} (${e.uf}), ${e.descontoVista}% à vista`)));
   const grupoVerificar = h('optgroup', { label: 'Calendário 2027 a verificar (exemplo editável)' },
-    ESTADOS_A_VERIFICAR.map((e) => h('option', { value: e.uf }, `${e.nome} (${e.uf}) — a verificar`)));
+    ESTADOS_A_VERIFICAR.map((e) => h('option', { value: e.uf }, `${e.nome} (${e.uf}), a verificar`)));
   return [grupoConfirmados, grupoVerificar];
 }
 
@@ -170,7 +170,7 @@ function simulador() {
     } else {
       infoEstadoEl.append(
         h('p', {}, h('span', { class: 'selo verificar' }, 'Exemplo / a verificar')),
-        h('p', { class: 'ajuda' }, `Até ${DATA_CONFERENCIA}, não localizamos o calendário oficial do IPVA 2027 de ${e.nome}. Os campos de desconto e parcelas abaixo são um exemplo editável — ajuste com os números da guia quando o estado publicar. Não trate como calendário real.`),
+        h('p', { class: 'ajuda' }, `Até ${DATA_CONFERENCIA}, não localizamos o calendário oficial do IPVA 2027 de ${e.nome}. Os campos de desconto e parcelas abaixo são um exemplo editável, ajuste com os números da guia quando o estado publicar. Não trate como calendário real.`),
         h('p', { class: 'ajuda' }, `Canal oficial para conferir: ${e.canalOficial}`),
       );
     }
@@ -178,11 +178,11 @@ function simulador() {
     if (ajudaAliq) {
       ajudaAliq.textContent = e.confirmado
         ? (e.aliquotas?.[estado.tipo] == null
-          ? 'Alíquota desta categoria não confirmada aqui — informe a da sua guia.'
+          ? 'Alíquota desta categoria não confirmada aqui, informe a da sua guia.'
           : 'Pré-preenchida pela lei do estado; confira na guia.')
         : (e.aliquotaPasseio
           ? 'Alíquota de passeio em lei (conferida em 16/11/2026); calendário 2027 a verificar.'
-          : 'Alíquota não confirmada aqui — informe a da sua guia.');
+          : 'Alíquota não confirmada aqui, informe a da sua guia.');
     }
   }
 
@@ -217,28 +217,28 @@ function simulador() {
     const hojeISO = new Date().toISOString().slice(0, 10);
     const prazoVencido = dataUnica !== null && dataUnica < hojeISO;
     const datas = dataUnica ? datasParcelas(dataUnica, sim.parcelas) : [];
-    const rotuloExemplo = e.confirmado ? '' : ' (exemplo — calendário a verificar)';
+    const rotuloExemplo = e.confirmado ? '' : ' (exemplo, calendário a verificar)';
 
     resultadoEl.append(
       h('div', { class: 'opcao destaque' },
         h('h3', {}, `À vista com ${String(sim.descontoPct).replace('.', ',')}% de desconto${rotuloExemplo}`),
         h('div', { class: 'valor' }, formatarBRL(sim.vistaCentavos)),
         h('div', { class: 'detalhe' },
-          `IPVA cheio de ${formatarBRL(sim.ipvaCentavos)} — você economiza ${formatarBRL(sim.economiaCentavos)}.`,
+          `IPVA cheio de ${formatarBRL(sim.ipvaCentavos)}, você economiza ${formatarBRL(sim.economiaCentavos)}.`,
           dataUnica
-            ? ` Vencimento para placa final ${estado.final}: ${formatarData(dataUnica)}.${prazoVencido ? ' Prazo vencido — confira a próxima opção no canal oficial.' : ''}`
+            ? ` Vencimento para placa final ${estado.final}: ${formatarData(dataUnica)}.${prazoVencido ? ' Prazo vencido, confira a próxima opção no canal oficial.' : ''}`
             : (e.confirmado ? ' Vencimento: veja o calendário do estado ao lado.' : ' Vencimento: a verificar no canal oficial.')),
       ),
       h('div', { class: 'opcao' },
         h('h3', {}, `Parcelado em ${sim.parcelas}x sem desconto${rotuloExemplo}`),
         h('div', { class: 'valor' }, `${sim.parcelas}x de ${formatarBRL(sim.parcelasCentavos[0])}`),
         h('div', { class: 'detalhe' },
-          maxFinal !== null && sim.parcelas > maxFinal ? `Atenção: para placa final ${estado.final} o oficial é até ${maxFinal}x — ajuste as parcelas. ` : '',
+          maxFinal !== null && sim.parcelas > maxFinal ? `Atenção: para placa final ${estado.final} o oficial é até ${maxFinal}x, ajuste as parcelas. ` : '',
           sim.parcelasCentavos[sim.parcelas - 1] !== sim.parcelasCentavos[0]
             ? `Última parcela de ${formatarBRL(sim.parcelasCentavos[sim.parcelas - 1])} (ajuste de centavos). Total: ${formatarBRL(sim.ipvaCentavos)}.`
             : `Total: ${formatarBRL(sim.ipvaCentavos)}.`,
           datas.length > 1
-            ? ` Vencimentos estimados: ${datas.map(formatarData).join(' • ')} (mesmo dia do mês; feriado estadual pode deslocar — confira na guia).`
+            ? ` Vencimentos estimados: ${datas.map(formatarData).join(' • ')} (mesmo dia do mês; feriado estadual pode deslocar, confira na guia).`
             : ''),
       ),
       h('div', { class: 'veredito' }, h('strong', {}, 'Custo efetivo de parcelar: '), sim.veredito),
@@ -289,7 +289,7 @@ function simulador() {
 
   return h('section', { class: 'bloco', id: 'simulador' },
     h('h2', {}, 'Simulador IPVA 2027'),
-    h('p', { class: 'sub' }, `Calendários conferidos em ${DATA_CONFERENCIA}. Estado sem ato oficial localizado entra como exemplo editável, fora da vitrine de dados confirmados — aqui, projeção nunca vira data real.`),
+    h('p', { class: 'sub' }, `Calendários conferidos em ${DATA_CONFERENCIA}. Estado sem ato oficial localizado entra como exemplo editável, fora da vitrine de dados confirmados, aqui, projeção nunca vira data real.`),
     h('div', { class: 'grade' }, formulario, resultadoEl),
   );
 }
@@ -297,20 +297,20 @@ function simulador() {
 // ---------- Calendário ----------
 function calendario() {
   const linhasConfirmadas = ESTADOS_CONFIRMADOS.map((e) => h('tr', {},
-    h('td', {}, h('strong', {}, `${e.uf}`), ` — ${e.nome}`),
+    h('td', {}, h('strong', {}, `${e.uf}`), `, ${e.nome}`),
     h('td', {}, `${e.descontoVista}%`),
     h('td', {}, e.parcelasMax ? `até ${e.parcelasMax}x` : 'ver nota'),
     h('td', {}, e.vencimentoTexto),
     h('td', {}, e.ato),
   ));
   const linhasVerificar = ESTADOS_A_VERIFICAR.map((e) => h('tr', {},
-    h('td', {}, h('strong', {}, `${e.uf}`), ` — ${e.nome}`),
+    h('td', {}, h('strong', {}, `${e.uf}`), `, ${e.nome}`),
     h('td', {}, e.aliquotaPasseio ? `${String(e.aliquotaPasseio).replace('.', ',')}% (em lei)` : 'a verificar'),
     h('td', {}, e.canalOficial),
   ));
   return h('section', { class: 'bloco', id: 'calendario' },
-    h('h2', {}, 'Calendário IPVA 2027 — o que já é oficial'),
-    h('p', { class: 'sub' }, `Até ${DATA_CONFERENCIA}, ${ESTADOS_CONFIRMADOS.length} unidades da federação tinham calendário/desconto 2027 publicado em ato oficial e localizado na nossa conferência. As demais publicam entre novembro e dezembro — confira no canal oficial do seu estado.`),
+    h('h2', {}, 'Calendário IPVA 2027, o que já é oficial'),
+    h('p', { class: 'sub' }, `Até ${DATA_CONFERENCIA}, ${ESTADOS_CONFIRMADOS.length} unidades da federação tinham calendário/desconto 2027 publicado em ato oficial e localizado na nossa conferência. As demais publicam entre novembro e dezembro, confira no canal oficial do seu estado.`),
     h('div', { class: 'cartao tabela-rolavel', tabindex: '0', role: 'region', 'aria-label': 'Calendário IPVA 2027 confirmado, rolável horizontalmente' },
       h('table', {},
         h('thead', {}, h('tr', {},
@@ -351,7 +351,7 @@ function boletoFalso() {
               const r = analisarMensagem(area.value);
               saida.replaceChildren(
                 h('div', { class: (r.nivel === 'nao-pague' ? 'alerta-golpe' : 'veredito') + ' espaco-topo-pequeno' },
-                  h('h3', {}, r.nivel === 'nao-pague' ? 'Não pague' : r.nivel === 'suspeito' ? 'Suspeito — não clique' : 'Sem sinal clássico'),
+                  h('h3', {}, r.nivel === 'nao-pague' ? 'Não pague' : r.nivel === 'suspeito' ? 'Suspeito, não clique' : 'Sem sinal clássico'),
                   h('p', {}, r.veredito),
                   r.sinais.length
                     ? h('ul', {}, r.sinais.map((s) => h('li', {}, h('strong', {}, `${s.rotulo}: `), s.detalhe)))
@@ -381,7 +381,7 @@ function renderSalvas() {
   if (!salvasEl) return;
   salvasEl.replaceChildren();
   if (salvas.length === 0) {
-    salvasEl.append(h('p', { class: 'sub' }, 'Nenhuma simulação salva ainda. Faça uma simulação e toque em "Salvar simulação" — fica só neste aparelho.'));
+    salvasEl.append(h('p', { class: 'sub' }, 'Nenhuma simulação salva ainda. Faça uma simulação e toque em "Salvar simulação", fica só neste aparelho.'));
     return;
   }
   for (const s of salvas) {
@@ -391,7 +391,7 @@ function renderSalvas() {
         h('strong', {}, `${s.uf} • placa final ${s.final}`),
         h('div', { class: 'ajuda detalhe-salva' },
           sim
-            ? `À vista ${formatarBRL(sim.vistaCentavos)} (${String(s.descontoPct).replace('.', ',')}% off) ou ${s.parcelas}x de ${formatarBRL(sim.parcelasCentavos[0])} — IPVA cheio ${formatarBRL(s.ipvaCentavos)}`
+            ? `À vista ${formatarBRL(sim.vistaCentavos)} (${String(s.descontoPct).replace('.', ',')}% off) ou ${s.parcelas}x de ${formatarBRL(sim.parcelasCentavos[0])}, IPVA cheio ${formatarBRL(s.ipvaCentavos)}`
             : `IPVA cheio ${formatarBRL(s.ipvaCentavos)}`),
       ),
       h('button', {
@@ -448,12 +448,12 @@ function fontes() {
       h('p', {}, h('strong', {}, `Conferência feita em ${DATA_CONFERENCIA}. `),
         'Calendários e descontos marcados como confirmados vêm de ato oficial de cada estado (decreto, portaria, instrução normativa ou comunicado da Sefaz), reunidos e citados pelas fontes abaixo. Alíquotas são as da lei em vigor em cada estado.'),
       h('ul', {},
-        h('li', {}, 'Fui Perguntar — "IPVA 2027: calendário, desconto e parcelamento por estado" (regras oficiais publicadas até 07/12/2026): SP, PR, GO, MS, DF, PB, ES e SE.'),
-        h('li', {}, 'Money Hoje — "IPVA 2027 por estado — prazos e final da placa" (confirmado até 11/12/2026, com o documento do governo de cada UF): inclui BA (Portaria nº 150/2026) e RS (Receita Estadual).'),
-        h('li', {}, 'Sem Parar — "IPVA 2027 e 2026: calendário, alíquotas e descontos por estado" (alíquotas em lei, 16/11/2026) e página de MG (calendário ainda não publicado em 07/12/2026).'),
+        h('li', {}, 'Fui Perguntar, "IPVA 2027: calendário, desconto e parcelamento por estado" (regras oficiais publicadas até 07/12/2026): SP, PR, GO, MS, DF, PB, ES e SE.'),
+        h('li', {}, 'Money Hoje, "IPVA 2027 por estado, prazos e final da placa" (confirmado até 11/12/2026, com o documento do governo de cada UF): inclui BA (Portaria nº 150/2026) e RS (Receita Estadual).'),
+        h('li', {}, 'Sem Parar, "IPVA 2027 e 2026: calendário, alíquotas e descontos por estado" (alíquotas em lei, 16/11/2026) e página de MG (calendário ainda não publicado em 07/12/2026).'),
       ),
       h('p', {}, h('strong', {}, 'Limites: '),
-        'isto é uma simulação informativa, sem vínculo com nenhuma Secretaria da Fazenda. Valor venal, alíquota da sua categoria, benefícios (Bom Pagador, Bom Motorista, Nota Goiana etc.), taxas e multas só a guia oficial confirma. Datas de parcelas seguintes ao primeiro vencimento são estimadas pelo mesmo dia do mês — feriado estadual pode deslocar. Estado marcado "a verificar" não tinha calendário 2027 localizado na conferência; os números dele aqui são exemplo editável, nunca calendário real.'),
+        'isto é uma simulação informativa, sem vínculo com nenhuma Secretaria da Fazenda. Valor venal, alíquota da sua categoria, benefícios (Bom Pagador, Bom Motorista, Nota Goiana etc.), taxas e multas só a guia oficial confirma. Datas de parcelas seguintes ao primeiro vencimento são estimadas pelo mesmo dia do mês, feriado estadual pode deslocar. Estado marcado "a verificar" não tinha calendário 2027 localizado na conferência; os números dele aqui são exemplo editável, nunca calendário real.'),
       h('p', {}, 'Nenhum dado sai do aparelho: sem cadastro, sem servidor, sem rastreamento. Funciona offline depois da primeira visita e pode ser instalado como aplicativo (PWA).'),
     ),
   );

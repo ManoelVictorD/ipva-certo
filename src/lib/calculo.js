@@ -13,7 +13,7 @@ export function paraCentavos(reais) {
 }
 
 export function formatarBRL(centavos) {
-  if (!Number.isFinite(centavos)) return '—';
+  if (!Number.isFinite(centavos)) return '-';
   const negativo = centavos < 0;
   const abs = Math.abs(Math.round(centavos));
   const reais = Math.floor(abs / 100);
@@ -23,9 +23,9 @@ export function formatarBRL(centavos) {
 }
 
 export function formatarData(iso) {
-  if (typeof iso !== 'string') return '—';
+  if (typeof iso !== 'string') return '-';
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!m) return '—';
+  if (!m) return '-';
   return `${m[3]}/${m[2]}/${m[1]}`;
 }
 
@@ -99,7 +99,7 @@ export function simular({ ipvaCentavos, descontoPct, parcelas } = {}) {
 function veredito(descontoPct, taxaPctMes, parcelas) {
   if (parcelas < 2) return 'Sem parcelamento neste cenário: o pagamento é em cota única.';
   if (descontoPct <= 0) {
-    return 'Sem desconto à vista, parcelar no calendário oficial não custa nada a mais — só não atrase, porque multa e juros de mora comem qualquer folga.';
+    return 'Sem desconto à vista, parcelar no calendário oficial não custa nada a mais, só não atrase, porque multa e juros de mora comem qualquer folga.';
   }
   if (taxaPctMes === null) return 'Compare o desconto com o rendimento do seu dinheiro antes de decidir.';
   const taxaFmt = taxaPctMes.toFixed(2).replace('.', ',');

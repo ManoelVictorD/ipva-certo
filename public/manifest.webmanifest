@@ -1,7 +1,7 @@
 {
   "name": "IPVA Certo",
   "short_name": "IPVA Certo",
-  "description": "Simulador IPVA 2027 por estado e final de placa: desconto à vista, parcelas, vencimento e alerta contra boleto falso — tudo local.",
+  "description": "Simulador IPVA 2027 por estado e final de placa: desconto à vista, parcelas, vencimento e alerta contra boleto falso, tudo local.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

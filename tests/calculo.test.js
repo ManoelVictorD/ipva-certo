@@ -102,11 +102,11 @@ describe('formatação', () => {
   it('formatarBRL pt-BR', () => {
     expect(formatarBRL(310400)).toBe('R$ 3.104,00');
     expect(formatarBRL(5)).toBe('R$ 0,05');
-    expect(formatarBRL(NaN)).toBe('—');
+    expect(formatarBRL(NaN)).toBe('-');
   });
   it('formatarData', () => {
     expect(formatarData('2027-01-11')).toBe('11/01/2027');
-    expect(formatarData('lixo')).toBe('—');
+    expect(formatarData('lixo')).toBe('-');
   });
   it('paraCentavos', () => {
     expect(paraCentavos(19.999)).toBe(2000);

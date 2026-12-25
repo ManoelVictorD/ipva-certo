@@ -78,16 +78,16 @@ export function analisarMensagem(texto) {
     veredito = 'Suspeito. Não clique em nada desta mensagem: abra o site oficial da Sefaz digitando o endereço e confira o débito por placa e Renavam.';
   } else {
     nivel = 'sem-sinal';
-    veredito = 'Nenhum sinal clássico encontrado neste texto — mas isso não prova que é oficial. Guia e Pix do IPVA só nascem no site da Sefaz; confira o recebedor no app do banco antes de confirmar.';
+    veredito = 'Nenhum sinal clássico encontrado neste texto, mas isso não prova que é oficial. Guia e Pix do IPVA só nascem no site da Sefaz; confira o recebedor no app do banco antes de confirmar.';
   }
   return { risco, nivel, sinais, veredito };
 }
 
 export const CHECKLIST_GUIA_OFICIAL = [
-  'Digite o endereço da Sefaz do seu estado no navegador — nunca clique em link de mensagem, anúncio ou resultado patrocinado.',
+  'Digite o endereço da Sefaz do seu estado no navegador, nunca clique em link de mensagem, anúncio ou resultado patrocinado.',
   'Consulte com placa e Renavam dentro do site oficial; a guia nasce ali, não chega pronta.',
   'Antes de confirmar o Pix, confira o recebedor no app do banco: tem que ser a Secretaria da Fazenda do estado (em SP, Secretaria da Fazenda e Planejamento / Diretoria Geral de Finanças). Nome de pessoa ou empresa = pare.',
-  'Confira valor, exercício (2027), placa e vencimento na guia — divergência é sinal para parar e falar com a Sefaz.',
+  'Confira valor, exercício (2027), placa e vencimento na guia, divergência é sinal para parar e falar com a Sefaz.',
   'No banco ou na lotérica, basta o número do Renavam: o sistema é integrado e a baixa é automática.',
   'Guarde o comprovante até o licenciamento sair e confira a baixa no canal oficial dias depois.',
   'Se já pagou um boleto falso: avise o banco imediatamente, registre boletim de ocorrência e guarde a mensagem original.',

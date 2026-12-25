@@ -33,9 +33,9 @@ describe('calculo — fronteiras', () => {
   it('formatarBRL negativo/milhões e formatarData lixo', () => {
     expect(formatarBRL(-310400)).toBe('-R$ 3.104,00');
     expect(formatarBRL(123456789)).toBe('R$ 1.234.567,89');
-    expect(formatarBRL(Infinity)).toBe('—');
-    expect(formatarData(null)).toBe('—');
-    expect(formatarData('11/01/2027')).toBe('—');
+    expect(formatarBRL(Infinity)).toBe('-');
+    expect(formatarData(null)).toBe('-');
+    expect(formatarData('11/01/2027')).toBe('-');
   });
   it('dividirParcelas: total menor que n, zero e 24 parcelas somam exato', () => {
     expect(dividirParcelas(2, 5)).toEqual([0, 0, 0, 0, 2]);
