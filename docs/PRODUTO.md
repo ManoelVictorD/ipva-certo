@@ -17,3 +17,91 @@ ponta a ponta por um usuário novo seguindo o "Como usar".
   (ver PRIVACY.md quando aplicável).
 - Acessível por teclado, com foco visível e movimento reduzido.
 - Regressão coberta por teste automatizado no CI.
+
+## ESP-01 Produto: feature toggles com ciclo de vida (2026-12-25)
+
+Nenhum toggle de experimento ativo hoje, sem hipótese de experimento ligada e sem métrica de guarda coletada. Todo toggle novo nasce registrado com tipo (release, experimento, operação com kill switch ou permissão), dono, prazo de remoção e teste nos dois estados antes de ligar. Experimento só liga com hipótese e métrica de guarda escritas antes. Fonte: Hodgson e Fowler, Feature Toggles, martinfowler.com.
+
+Toggle candidato nomeado: estado recém confirmado na base, tipo release, dono mantenedor, remoção após entrar como confirmado com ato citado, teste nos dois estados (exemplo a verificar e confirmado). Kill switch de operação: voltar o estado para exemplo na mesma passada se o ato for retificado.
+
+## ESP-01 Produto: árvore de oportunidade e solução (OST)
+
+North Star (definição registrada, sem telemetria afirmada): simulações à vista contra parcelado por estado e final de placa concluídas com vencimento oficial e custo efetivo entendidos, definição registrada sem telemetria coletada hoje e medição apenas local quando houver.
+
+Oportunidades a partir da dor real:
+- janeiro concentra IPVA, IPTU e fatura das festas e a decisão à vista ou parcelado é feita no susto
+- golpe do boleto falso chega por SMS e WhatsApp com link para pagar com desconto
+- vencimento muda por estado e por final de placa e o prazo do desconto passa
+- placa e valor do veículo são dados que o motorista não quer entregar para simular
+
+Soluções comparadas:
+
+| Solução | Decisão | Motivo |
+|---|---|---|
+| PWA offline por estado e final de placa com custo efetivo e analisador de mensagem suspeita | adotada | ataca decisão e golpe no mesmo momento de janeiro |
+| calculadora genérica de desconto percentual único | descartada | ignora vencimento por placa e custo de parcelar |
+| consulta automática ao site de cada secretaria | descartada por enquanto | sem fonte estável por estado, prometeria dado que não confirma |
+| cadastro com placa e e-mail para lembrete | descartada | exigiria dado pessoal para função que o aparelho resolve offline |
+
+Hipótese: separar vencimento por final de placa e custo efetivo faz o motorista decidir sem abrir o site da secretaria. Teste de suposição: pessoa simula o próprio estado e diz a data do desconto e o custo de parcelar; limiar hipotético de acertar os dois sem ajuda. Sem amostra coletada.
+
+## ESP-01 Produto: Kano (hipótese, sem amostra)
+
+Classificação hipotética de produto, sem questionário aplicado, sem par funcional e disfuncional coletado e sem coeficiente inventado. Regra de decisão: funcionalidade da classe obrigatória incompleta reprova o lançamento; item das classes indiferente e reversa só permanece ou é recusado com a justificativa registrada na tabela. Fonte: Kano, Seraku, Takahashi e Tsuji, Attractive Quality and Must-Be Quality, 1984.
+
+| Funcionalidade | Classe Kano | Justificativa |
+|---|---|---|
+| estado sem ato oficial aparece como exemplo a verificar, nunca como confirmado | obrigatória | projeção não pode virar regra real |
+| regra de nunca pagar link de mensagem e conferir a guia oficial | obrigatória | é a defesa principal contra o golpe |
+| custo efetivo de parcelar em taxa mensal equivalente | desempenho | comparação mais completa gera decisão melhor |
+| base por estado com ato oficial e data de conferência | desempenho | confiança cresce com fonte e frescor visíveis |
+| analisador de mensagem suspeita com sinais clássicos | atrativa | responde é golpe no momento em que a mensagem chega |
+| PWA offline sem cadastro e sem rastreamento, placa só no aparelho | atrativa | funciona sem entregar dado |
+| exportação da simulação em JSON e impressão | indiferente | útil para guardar, não decide uso; mantida por custo baixo |
+| digitar a placa só para achar o final | indiferente | atalho de digitação; justificado porque não sai do aparelho |
+| link direto para pagar dentro do app | reversa | treinaria o hábito que o golpe explora; recusado |
+| promessa de desconto de estado ainda não confirmado | reversa | criaria expectativa falsa; recusada |
+
+## ESP-01 Produto: CD3 (custo de atraso dividido pela duração)
+
+Custo de atraso por semana em ordem de grandeza declarada como estimativa de produto (unidade relativa de 1 a 10), sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila ordenada da maior para a menor razão, com recálculo quando escopo ou prazo mudar. Fonte: Donald G. Reinertsen, The Principles of Product Development Flow, 2009.
+
+| Item candidato | Custo de atraso por semana (estimativa) | Duração até utilizável (semanas) | CD3 |
+|---|---:|---:|---:|
+| checklist imprimível de conferência da guia para idosos | 9 | 1 | 9,00 |
+| lembrete local do vencimento do desconto sem cadastro | 8 | 1 | 8,00 |
+| atualização da base a cada novo ato estadual confirmado | 10 | 2 | 5,00 |
+| comparativo de custo efetivo entre estados confirmados | 6 | 2 | 3,00 |
+| simulação com isenção quando a regra estadual for confirmada | 7 | 3 | 2,33 |
+
+## ESP-01 Produto: pré-mortem
+
+Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, escritas antes da discussão, agrupadas e convertidas em mitigação, sinal de alerta precoce ou decisão registrada com dono. Fonte: Gary Klein, Performing a Project Premortem, Harvard Business Review, setembro de 2007.
+
+- Causa: motorista paga boleto falso achando que o analisador aprovou a mensagem. Resposta: mitigação: ausência de sinal nunca prova oficialidade, texto explícito; dono: mantenedor.
+- Causa: estado muda desconto ou data e a base fica velha na virada do ano. Resposta: sinal precoce: data de conferência visível por estado; decisão: revisar a base a cada dezembro; dono: mantenedor.
+- Causa: vencimento por final de placa é lido como data única para todos. Resposta: mitigação: final da placa junto à data em toda tela de resultado; dono: mantenedor.
+- Causa: estado exemplo é lido como confirmado em captura de tela. Resposta: mitigação: rótulo exemplo a verificar junto aos valores; dono: mantenedor.
+- Causa: custo efetivo é confundido com juros do parcelamento oficial. Resposta: mitigação: explicação curta de taxa implícita ao lado do valor; dono: mantenedor.
+
+## ESP-01 Produto: mapeamento de suposições
+
+Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posicionada por importância e por evidência observável. Opinião sem observação conta como ausência de evidência. O quadrante importante e sem evidência é testado primeiro, e a decisão de perseverar, pivotar ou encerrar fica registrada com o resultado do teste quando ele rodar. Fonte: David J. Bland e Alexander Osterwalder, Testing Business Ideas, Strategyzer.
+
+| Suposição | Tipo | Importância | Evidência observável | Teste | Decisão registrada |
+|---|---|---|---|---|---|
+| motorista quer decidir à vista ou parcelado sem abrir o site da secretaria | desejabilidade | alta | sem evidência observável | teste do quadrante importante sem evidência: simular o próprio estado e dizer data e custo | perseverar se acertar sem ajuda; pivotar a ordem da tela se errar |
+| atos oficiais dos demais estados serão localizáveis antes de janeiro | factibilidade | alta | parcial, estados confirmados na conferência de 13/12/2026 | revisar a base a cada ato novo | perseverar mantendo exemplo rotulado |
+| PWA gratuito offline sustenta uso sem receita nem cadastro | viabilidade | média | sem evidência observável | medir esforço de atualização da base por estado | perseverar enquanto couber em uma passada |
+| analisador de mensagem é usado antes do clique no link | desejabilidade | alta | sem evidência observável | teste com mensagem suspeita de exemplo | pivotar o convite se a pessoa clicar antes de colar |
+
+## ESP-01 Produto: mapa de impacto
+
+Objetivo mensurável: toda simulação com vencimento de ato oficial ou rótulo de exemplo, custo efetivo visível e nenhuma placa saindo do aparelho, conferido na base e no fluxo offline. Sem entrega órfã de objetivo, ator e impacto. Replanejamento registrado quando o impacto for atingido ou a entrega não mover o comportamento. Fonte: Gojko Adzic, Impact Mapping, gojko.net.
+
+| Ator | Impacto (mudança de comportamento observável) | Entregável | Suposição testável |
+|---|---|---|---|
+| motorista | decide à vista ou parcelado e confere a guia oficial antes de pagar | simulador por estado e placa com analisador de mensagem | suposição testável: ele diz a data do desconto e recusa link de mensagem |
+| mantenedor | atualiza a base só com ato oficial confirmado | base por estado com fonte e data | suposição testável: estado sem ato nunca aparece como confirmado |
+| família do motorista idoso | confere a guia impressa sem depender do celular | checklist imprimível de conferência | suposição testável: o checklist é usado na hora de pagar |
+| golpista | perde o clique porque a regra de nunca pagar link de mensagem foi aprendida | analisador com sinais clássicos | suposição testável: mensagem suspeita é colada antes de qualquer clique |
