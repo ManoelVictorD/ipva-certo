@@ -122,3 +122,21 @@ existentes das demais disciplinas preservados sem alteração nesta passada.
 ## ESP-01 Produto: passada de 28/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `a5c50629177bf570966707ddbdb54c4ae50d0b51` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 28/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## A187 em 28/12/2026: ESP-08 a ESP-14
+
+Passada diária sobre o simulador local de IPVA 2027 por estado e final de placa, base lida antes da aplicação e
+HEAD remoto conferido antes do push. ESP-08 N/A nomeado: nenhum Electron
+real neste repo, dependência nem empacotamento de desktop, molde em
+documentação não é superfície. ESP-09 N/A nomeado: nenhum firmware nem
+dispositivo neste repo, nenhuma interface de rede ou depuração de
+dispositivo para desativar. ESP-10 N/A fundamentado: aplicação estática local, sem API própria nem processo residente, decisão com números próprios e gatilho em docs/SLO.md. ESP-11 N/A nomeado: busca no código
+não achou redirecionamento controlado por parâmetro ou entrada; o único
+destino de navegação programática, quando existe, é a própria página no
+frame-buster, sem destino externo vindo de entrada. ESP-12 PASSA:
+docs/BUILD-CONFIG.md novo, amarrado aos 11 workflows reais e
+às ferramentas neles presentes, com achados triados. ESP-13 PASSA:
+encarregado pelo tratamento indicado no PRIVACY.md a partir do fluxo
+real, pelo canal já existente no projeto. ESP-14 PASSA: teste novo
+baseado em lista de verificação sobre cota única, economia e soma das parcelas, com lista e cobertura
+declaradas no próprio teste e rodando na suíte do repo.
