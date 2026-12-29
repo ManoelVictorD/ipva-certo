@@ -135,3 +135,15 @@ página no frame-buster (ESP-11 N/A). O aplicado foi
 docs/BUILD-CONFIG.md conforme as ferramentas do CI (ESP-12),
 encarregado no PRIVACY.md pelo canal já divulgado (ESP-13) e teste de
 lista de verificação da cota única e da soma das parcelas (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Evidência |
+|---|---|---|
+| ESP-15 | N/A | Nenhum img, picture ou fundo raster de conteúdo na página, confirmado por busca; a guia é desenhada em vetor e texto, e os selos ficam no README. Sem imagem de conteúdo, não há srcset nem sizes a declarar. |
+| ESP-16 | PASSA | Título único e descritivo já presente, nomeando simulador por estado e final de placa; as âncoras são seções da mesma página. |
+| ESP-17 | PASSA | Varredura sem captura vazia restante; o arquivo ilegível do check-links ganhou declaração no lugar do porquê de ser pulado. |
+| ESP-18 | PASSA | .env.example criado com CHROME_PATH, CHROMIUM_EXECUTABLE, ESP14_ROOT e CI, sem valor real; .gitignore passou a barrar .env e variantes, exceção só para o exemplo. |
+| ESP-19 | PASSA | ci.yml conferido: dependency review somente em pull_request, fail-on-severity high e action fixada por SHA completo. |
+| ESP-20 | PASSA | O docs/SLO.md ganhou critério de chamado próprio, amarrado a guia falsa aprovada e calendário estadual inventado. |
+| ESP-21 | N/A | Sem modelo treinado e sem inferência: parcela, desconto e veredito de golpe vêm de regra declarada sobre a base estadual. |

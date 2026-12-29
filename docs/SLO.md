@@ -19,3 +19,16 @@ código morto. Gatilho de revisão: ao nascer servidor, daemon, worker ou
 transporte residente, o encerramento gracioso com parada de aceite,
 drenagem e prazo declarado entra no mesmo commit que cria o processo,
 com teste executável do sinal.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-29)
+
+O chamado exige urgência, ação possível e impacto visível ao mesmo
+tempo. Neste simulador, o trio aparece se o veredito de golpe aprovar
+uma guia falsa como oficial, porque o dinheiro do motorista vai para
+o fraudador; se desconto ou parcelamento for afirmado para um estado
+cujo calendário de 2027 ainda não foi publicado, inventando regra que
+não existe; ou se o final de placa apontar vencimento errado e a
+pessoa perder o prazo confiando na tela. Captura visual oscilando,
+fila de CI e aviso de dependência sem exploração conhecida ficam em
+registro para a revisão seguinte, sem acordar ninguém: alarme sem
+decisão possível desgasta a atenção que o caso grave vai precisar.

@@ -3,3 +3,8 @@ dist/
 coverage/
 .DS_Store
 *.log
+
+# Ambiente local nunca versionado; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example
