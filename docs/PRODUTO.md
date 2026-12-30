@@ -134,3 +134,24 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 28/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta de escolha (passada de 30/12/2026)
+
+Decisão que a análise precisa sustentar: definir o pacote do simulador de IPVA 2027 por estado e final de placa que o motorista escolheria em janeiro, sem cair no boleto falso de SMS e WhatsApp. Registro sem número inventado: atributo e nível abaixo são do produto real já descrito neste documento, hipótese aparece como hipótese e nenhum respondente, escolha, demanda ou preço é afirmado como fato. Fonte: Stanford Graduate School of Business, Conjoint Analysis in Marketing Research: A Review of New Developments, Working Paper 1070.
+
+Atributos poucos e independentes, com níveis realistas e concretos:
+- simulação da decisão: só à vista contra parcelado; à vista contra parcelado com vencimento pelo final da placa; os dois mais conferência do canal oficial de pagamento do estado.
+- lembrete: sem lembrete; lembrete alguns dias antes do vencimento do desconto; lembrete mais aviso se o calendário do estado mudar.
+- alcance: um veículo; veículos da família no mesmo aparelho; frota pequena com vários finais de placa.
+- preço: três níveis em reais por temporada de IPVA, fixados antes da coleta a partir da faixa de percepção quando ela existir, sem valor afirmado nesta seção.
+
+Combinações impossíveis ou proibidas declaradas antes da coleta: perfil que prometa desconto fora do calendário oficial do estado é proibido, assim como lembrete que peça dado do veículo para servidor sem necessidade declarada. Perfil combinado fora dessas proibições é montado só com os níveis acima, sem nível novo criado na hora da tarefa.
+
+Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completos do simulador ou nenhum deles, imaginando decidir o pagamento do próprio carro em janeiro. A opção de nenhum fica sempre visível, porque recusar todos os perfis é resposta real e não erro de coleta. A ordem dos perfis e das tarefas varia entre respondentes para a posição não virar atributo escondido.
+
+- Hipótese declarada antes da coleta: o motorista valoriza mais a conferência do canal oficial contra o boleto falso e o lembrete pelo final da placa do que ampliar o alcance para vários veículos.
+- Perfil e tamanho da amostra: motorista que paga IPVA do próprio carro e já recebeu oferta falsa de desconto por mensagem; amostra alvo declarada como estimativa de coleta: 40 respondentes desse perfil, sem coleta até 30/12/2026.
+- Leitura só após a coleta: utilidades parciais estimadas por nível e importância relativa de cada atributo lida pela amplitude entre seus níveis, com a contagem de escolhas de nenhum relatada junto, sem transformar preferência declarada em demanda provada.
+- Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
+- Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
+- Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
