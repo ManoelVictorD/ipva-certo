@@ -155,3 +155,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: o prazo fechado é a temporada de pagamento do IPVA 2027 que abre em janeiro, janela declarada do simulador em que o motorista decide à vista ou parcelado pelo final da placa e em que boleto falso circula por SMS e WhatsApp. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- simulação à vista contra parcelado com vencimento e desconto do calendário oficial do estado escolhido, porque sem a conta certa na data certa o simulador não serve para a decisão de janeiro.
+- conferência do canal oficial de pagamento do estado antes de qualquer orientação de pagar, porque mandar pagar sem checar o canal expõe o motorista ao golpe que o produto combate.
+- nenhum dado do veículo sai do aparelho para simular, porque coleta desnecessária quebraria a confiança e a promessa de privacidade da simulação.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- lembrete alguns dias antes do vencimento do desconto pelo final da placa, porque evita perder o desconto por esquecimento, mas quem abre o simulador já decide.
+- veículos da família guardados no mesmo aparelho, porque conveniência real para casa com dois carros, fora do núcleo da decisão.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- aviso se o calendário do estado mudar depois da simulação, porque protege contra retificação rara, entra com a sobra da janela.
+- resumo compartilhável da decisão para mandar a quem divide o carro, porque ajuda a conversa em família, não muda a conta.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- frota pequena com vários finais de placa nesta versão: exclusão registrada: público de frota pede outro desenho e estouraria a janela de janeiro.
+- pagamento dentro do próprio simulador: exclusão registrada: intermediar pagamento muda a natureza e o risco do produto.
+
+Apertou o calendário, sai resumo compartilhável e aviso de mudança antes de qualquer corte na conferência do canal oficial: quem cede é o escopo, não a temporada. Item só muda de categoria com registro datado aqui, com o motivo escrito.
