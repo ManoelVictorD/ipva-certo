@@ -178,3 +178,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - pagamento dentro do próprio simulador: exclusão registrada: intermediar pagamento muda a natureza e o risco do produto.
 
 Apertou o calendário, sai resumo compartilhável e aviso de mudança antes de qualquer corte na conferência do canal oficial: quem cede é o escopo, não a temporada. Item só muda de categoria com registro datado aqui, com o motivo escrito.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| lembrete alguns dias antes do vencimento do desconto pelo final da placa | 1200 | 2 | 70% | 2 | 840 | o desconto perdido por esquecimento é a dor mais repetida de janeiro |
+| veículos da família guardados no mesmo aparelho | 800 | 1 | 90% | 1 | 720 | casa com dois carros simula sem redigitar estado e final de placa |
+| resumo compartilhável da decisão para quem divide o carro | 600 | 1 | 80% | 1 | 480 | a decisão à vista ou parcelado costuma ser dividida e hoje vai por captura de tela |
+| analisador de mensagem suspeita com novos padrões de golpe | 1000 | 2 | 60% | 4 | 300 | boleto falso muda de roupa a cada temporada e exige curadoria contínua |
+| aviso se o calendário do estado mudar depois da simulação | 400 | 3 | 50% | 3 | 200 | retificação depois da simulação pode custar o desconto inteiro |
+
+Ordenação resultante: 1º lembrete alguns dias antes do vencimento do desconto pelo final da placa (840); 2º veículos da família guardados no mesmo aparelho (720); 3º resumo compartilhável da decisão para quem divide o carro (480); 4º analisador de mensagem suspeita com novos padrões de golpe (300); 5º aviso se o calendário do estado mudar depois da simulação (200). Limiar de corte deste ciclo: RICE de pelo menos 390; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: Fazer o motorista decidir à vista ou parcelado com a conta certa e sem cair no boleto falso, na temporada em que o golpe mais circula.
+Resultados-chave: (1) linha de base hoje, simulação e conferência do canal oficial entregues, sem lembrete de vencimento; meta, lembrete pelo final da placa funcionando offline no aparelho, provado por teste. (2) linha de base hoje, nenhuma medição de uso coletada; meta, zero dado de veículo saindo do aparelho em qualquer fluxo novo, conferido por teste e pela política de privacidade do repo. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação no ar com CI verde antes do pico de vencimentos de janeiro.
+Nenhum resultado-chave promete usuário, conversão ou economia de quem simula: sem coleta, o compromisso mensurável é entrega provada e privacidade mantida.
